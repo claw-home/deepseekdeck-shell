@@ -1,0 +1,57 @@
+{
+  "name": "deepseek-deck",
+  "productName": "DeepSeekDeck",
+  "version": "0.1.0",
+  "description": "DeepSeekDeck: a local-first desktop shell for DeepSeek Harness (dsh).",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "NODE_PATH=\"${OPENCLAW_RUNTIME_DIR:-$HOME/.openclaw/runtime}/deepseekdeck-shell/node_modules\" \"${OPENCLAW_RUNTIME_DIR:-$HOME/.openclaw/runtime}/deepseekdeck-shell/node_modules/.bin/electron\" .",
+    "icons": "bash scripts/build-icons.sh",
+    "heal-links": "printf \"%s\\n\" \"Shared runtime links are retired; install dependencies in the local runtime directory.\"",
+    "package:mac": "bash scripts/build-icons.sh && NODE_PATH=\"${OPENCLAW_RUNTIME_DIR:-$HOME/.openclaw/runtime}/deepseekdeck-shell/node_modules\" \"${OPENCLAW_RUNTIME_DIR:-$HOME/.openclaw/runtime}/deepseekdeck-shell/node_modules/.bin/electron-builder\" --mac dmg --publish never --config.directories.output=\"${OPENCLAW_RUNTIME_DIR:-$HOME/.openclaw/runtime}/deepseekdeck-shell/dist\""
+  },
+  "build": {
+    "appId": "ai.deepseek.deck",
+    "productName": "DeepSeekDeck",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns",
+      "identity": null
+    },
+    "dmg": {
+      "title": "${productName}",
+      "contents": [
+        {
+          "x": 140,
+          "y": 200,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
